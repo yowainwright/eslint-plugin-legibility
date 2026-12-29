@@ -452,7 +452,7 @@ Reject `map` and `filter` callbacks that keep every item unchanged.
 ### `legibility/no-mixed-filename-casing({options})`
 
 <!-- no-mixed-filename-casing behavior from src/constants.ts and src/index.ts -->
-Allow kebab-case or camelCase by default. Both `get-user.ts` and `getUser.ts` are valid, including in the same directory. Other styles and mixed casing such as `get-userName.ts` are errors in every bundled preset. Leading dots and file extensions are ignored.
+Allow kebab-case or camelCase by default. Both `get-user.ts` and `getUser.ts` are valid, including in the same directory. Numeric basenames such as `404.js` and `500.js` are valid with any case setting. Other styles and mixed casing such as `get-userName.ts` are errors in every bundled preset. Leading dots and file extensions are ignored.
 
 Use `case` to require one style, or `cases` to replace the allowed styles. Supported values are `kebabCase`, `camelCase`, `snakeCase`, and `pascalCase`. Use only one of `case` or `cases`; `cases` must enable at least one style. These option names follow [Unicorn's filename-case configuration](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/filename-case.md).
 

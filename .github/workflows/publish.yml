@@ -92,3 +92,9 @@ jobs:
             --title "$VERSION" \
             --generate-notes \
             "${RELEASE_ARGS[@]}"
+
+  test-published-release:
+    needs: publish
+    uses: ./.github/workflows/test-release.yml
+    with:
+      version: ${{ github.ref_name }}

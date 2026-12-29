@@ -35,6 +35,7 @@ const scripts = manifest.scripts as ManifestScripts;
 const releaseIt = manifest["release-it"] as ReleaseItConfig;
 const ciWorkflow = readFileSync(".github/workflows/ci.yml", "utf8");
 const publishWorkflow = readFileSync(".github/workflows/publish.yml", "utf8");
+const testReleaseWorkflow = readFileSync(".github/workflows/test-release.yml", "utf8");
 const updateWorkflow = readFileSync(".github/workflows/update.yml", "utf8");
 
 test("release scripts use the publish confirmation wrapper", () => {
@@ -83,6 +84,13 @@ test("publish workflow uses npm trusted publishing", () => {
   );
   assert.match(publishWorkflow, /environment: npm-publish/);
   assert.doesNotMatch(publishWorkflow, /secrets\.(NODE_AUTH_TOKEN|NPM_TOKEN)/);
+});
+
+test("publish workflow smoke-tests the tagged version after publishing", () => {
+  assert.match(publishWorkflow, /needs: publish\s+uses: \.\/\.github\/workflows\/test-release\.yml/);
+  assert.match(publishWorkflow, /version: \$\{\{ github\.ref_name \}\}/);
+  assert.match(testReleaseWorkflow, /workflow_call:\s+inputs:\s+version:\s+required: true/);
+  assert.match(testReleaseWorkflow, /VERSION="\$\{REQUESTED_VERSION#v\}"/);
 });
 
 test("ci workflow covers supported runtimes and linter hosts", () => {
