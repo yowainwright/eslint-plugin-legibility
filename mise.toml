@@ -1,2 +1,6 @@
 [tools]
 node = "26"
+npm = "12"
+
+[settings]
+idiomatic_version_file_enable_tools = ["pnpm"]

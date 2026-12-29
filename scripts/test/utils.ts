@@ -41,8 +41,8 @@ export function runE2e(
 ): number {
   const plan = buildE2eRunPlan(mode);
   const cleanupPlan = buildE2eCleanupPlan();
-  let runStatus = 1;
-  let cleanupStatus = 1;
+  let runStatus: number;
+  let cleanupStatus: number;
 
   try {
     runStatus = runner(plan.command, plan.args).status ?? 1;
