@@ -43,8 +43,25 @@ test("all exports mirror strict for ESLint and Oxlint", () => {
   assert.deepEqual(oxlintPlugin.configs.all.rules, plugin.configs["flat/all"].rules);
 });
 
-const validNames = ["get-user.js", "getUser.js", "index.js", ".eslintrc.js", "get-user.test.js", "getUser.test.js"];
-const invalidNames = ["get_user.js", "GetUser.js", "get-User.js", "get-userName.js", "get__user.js", "get--user.js"];
+const validNames = [
+  "get-user.js",
+  "getUser.js",
+  "index.js",
+  ".eslintrc.js",
+  "get-user.test.js",
+  "getUser.test.js",
+  "pages/404.js",
+  "pages/500.js",
+];
+const invalidNames = [
+  "get_user.js",
+  "GetUser.js",
+  "get-User.js",
+  "get-userName.js",
+  "get__user.js",
+  "get--user.js",
+  "pages/404-Page.js",
+];
 
 Object.entries(plugin.configs).filter(([name]) => name.startsWith("flat/")).forEach(([name, preset]) => {
   test(`${name} defaults to camelCase or kebab-case errors`, () => {
@@ -67,6 +84,7 @@ test("filename styles and severity can be overridden by scope", () => {
     { files: ["kebab/*.js"], rules: { [casingRule]: ["warn", { case: "kebabCase" }] } },
   ];
   assert.deepEqual(lint(config, "camel/getUser.js"), []);
+  assert.deepEqual(lint(config, "camel/404.js"), []);
   assert.equal(lint(config, "camel/get-user.js")[0].severity, 2);
   assert.deepEqual(lint(config, "kebab/get-user.js"), []);
   assert.equal(lint(config, "kebab/getUser.js")[0].severity, 1);
@@ -78,6 +96,7 @@ test("explicit cases replace the default styles", () => {
   const config = [{ plugins: { legibility: plugin }, rules: { [casingRule]: ["error", { cases }] } }];
   assert.deepEqual(lint(config, "get_user.js"), []);
   assert.deepEqual(lint(config, "GetUser.js"), []);
+  assert.deepEqual(lint(config, "pages/500.js"), []);
   assert.equal(lint(config, "getUser.js").length, 1);
   assert.equal(lint(config, "get-user.js").length, 1);
 });
@@ -114,7 +133,7 @@ export default {
   } }]
 };\n`;
   writeFileSync(configPath, content);
-  const filename = join(directory, "index.js");
+  const filename = join(directory, "404.js");
   writeFileSync(filename, "export {};\n");
   const binary = resolve("node_modules/.bin/oxlint");
   const args = ["--config", configPath, "--format", "json"];

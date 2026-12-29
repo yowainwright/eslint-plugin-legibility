@@ -27,7 +27,7 @@ jobs:
           registry-url: https://registry.npmjs.org
           package-manager-cache: false
       - name: Use npm with OIDC support
-        run: npm install -g npm@12.0.1
+        run: npm install -g npm@12
       - run: nub install --frozen-lockfile
       - run: nub run validate
       - name: Resolve npm dist-tag
@@ -92,3 +92,9 @@ jobs:
             --title "$VERSION" \
             --generate-notes \
             "${RELEASE_ARGS[@]}"
+
+  test-published-release:
+    needs: publish
+    uses: ./.github/workflows/test-release.yml
+    with:
+      version: ${{ github.ref_name }}

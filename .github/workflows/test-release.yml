@@ -3,6 +3,11 @@ name: Test Published Release
 on:
   release:
     types: [published]
+  workflow_call:
+    inputs:
+      version:
+        required: true
+        type: string
   workflow_dispatch:
     inputs:
       version:
@@ -27,9 +32,11 @@ jobs:
 
       - name: Determine version to test
         id: version
+        env:
+          REQUESTED_VERSION: ${{ inputs.version || github.event.release.tag_name }}
         run: |
-          if [ -n "${{ inputs.version }}" ]; then
-            VERSION="${{ inputs.version }}"
+          if [ -n "$REQUESTED_VERSION" ]; then
+            VERSION="${REQUESTED_VERSION#v}"
           else
             VERSION="$(npm view eslint-plugin-legibility version)"
           fi
@@ -37,8 +44,9 @@ jobs:
           echo "Testing eslint-plugin-legibility@$VERSION"
 
       - name: Wait for npm package availability
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          VERSION="${{ steps.version.outputs.version }}"
           echo "Waiting for eslint-plugin-legibility@$VERSION to be available on npm..."
           for attempt in {1..30}; do
             if npm view "eslint-plugin-legibility@$VERSION" version >/dev/null 2>&1; then
@@ -57,7 +65,7 @@ jobs:
         run: |
           mkdir release-smoke
           cd release-smoke
-          printf '{"private":true,"type":"commonjs","packageManager":"pnpm@11.21.0"}\n' > package.json
+          printf '{"private":true,"type":"commonjs","devEngines":{"packageManager":{"name":"pnpm","version":"12.x","onFail":"warn"}}}\n' > package.json
           nub add -D eslint@^9 oxlint "eslint-plugin-legibility@$VERSION"
 
       - name: Verify ESLint plugin loading
@@ -128,7 +136,9 @@ jobs:
           grep -Eq "legibility(/|\\()prefer-early-return" oxlint.log
 
       - name: Report test result
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          echo "Tested eslint-plugin-legibility@${{ steps.version.outputs.version }}"
+          echo "Tested eslint-plugin-legibility@$VERSION"
           echo "Package manager: pnpm via Nub"
           echo "ESLint and Oxlint published-package smoke tests passed"

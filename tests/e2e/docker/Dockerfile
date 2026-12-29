@@ -1,11 +1,11 @@
 # syntax=docker/dockerfile:1.7
 
-ARG NODE_VERSION=26.7.0
+ARG NODE_VERSION=26
 
 FROM node:${NODE_VERSION}-bookworm-slim AS toolchain
-ARG NUB_VERSION=0.7.4
+ARG NUB_VERSION=0.11
 RUN apt-get update && \
-  apt-get install --no-install-recommends --yes libatomic1 && \
+  apt-get install --no-install-recommends --yes ca-certificates libatomic1 && \
   rm -rf /var/lib/apt/lists/*
 RUN npm install --global "@nubjs/nub@${NUB_VERSION}" && npm cache clean --force
 ENV CI=true

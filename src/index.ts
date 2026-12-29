@@ -3825,6 +3825,8 @@ function checkFilenameCasing(context: RuleContext, node: AstNode): void {
   if (isVirtual) return;
   const stripped = raw.startsWith(".") ? raw.slice(1) : raw;
   const [name = ""] = stripped.split(".");
+  const isNumeric = /^\d+$/.test(name);
+  if (isNumeric) return;
   const cases = getFilenameCases(context);
   const matches = Object.entries(FILENAME_CASE_PATTERNS).some(
     ([style, pattern]) => cases.includes(style) && pattern.test(name),

@@ -1019,7 +1019,7 @@ export const REQUIRE_FILENAME_MATCHES_DIRNAME_META = defineMeta("require-filenam
 export const NO_MIXED_FILENAME_CASING_META = defineMeta("no-mixed-filename-casing", {
   type: "suggestion",
   docs: {
-    description: "Require kebab-case or camelCase filenames, or explicitly configured styles.",
+    description: "Require filenames to use a configured style or a numeric basename.",
     recommended: true,
   },
   schema: [
