@@ -57,7 +57,7 @@ jobs:
         run: |
           mkdir release-smoke
           cd release-smoke
-          printf '{"private":true,"type":"commonjs","packageManager":"pnpm@11.21.0"}\n' > package.json
+          printf '{"private":true,"type":"commonjs","devEngines":{"packageManager":{"name":"pnpm","version":"12.x","onFail":"warn"}}}\n' > package.json
           nub add -D eslint@^9 oxlint "eslint-plugin-legibility@$VERSION"
 
       - name: Verify ESLint plugin loading

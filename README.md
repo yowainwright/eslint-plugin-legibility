@@ -1288,7 +1288,9 @@ Rules are configured through ESLint or Oxlint `rules`.
 
 ## Development
 
-The repository uses Mise for Node 26 and Nub for pnpm 11. Nub keeps `pnpm-lock.yaml` as the package-manager source of truth.
+Mise selects Node 26, npm 12, and pnpm 12. The pnpm range lives in `package.json`, and `pnpm-lock.yaml` records the exact pnpm release for Nub and pnpm installs.
+
+Builds and type checks use TypeScript 7 through `tsc`. ESLint uses the TypeScript 6 compatibility package under the `typescript` alias.
 
 ```sh
 nub install --frozen-lockfile
